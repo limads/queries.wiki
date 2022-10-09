@@ -158,7 +158,7 @@ to the rules described at the previous step.
 Templates for dynamic report generation are HTML files with a `<body>` and a
 single `<section>` nested within this body. 
 
-Any HTML inside the <body> but outside the unique `<section>` tag will appear
+Any HTML inside the `<body>` but outside the unique `<section>` tag will appear
 once in the resulting report. Any HTML inside the `<section>`, however,
 will be replicated for each row resulting
 from your query. To actually substitute the HTML with the query result, use
