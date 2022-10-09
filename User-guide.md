@@ -1,5 +1,3 @@
-# Queries user guide
-
 # Connecting to your database
 
 While Queries is being designed to be agnostic to database engine, the current implementation
