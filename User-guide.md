@@ -145,13 +145,12 @@ should follow the rules described at the section below.
 
 2. Chose a table or view that will yield the report contents.
 Click under the table or view at the schema tree on the left
-sidebar and choose the "Report" item.
-
-For each row this table returns, the unique <section> tag on
-your template will be replicated, but edited to contain the table contents according
-to the rules described at the previous step.
+sidebar and choose the "Report" item. For each row this table returns, 
+the unique `<section>` tag on your template will be replicated, but edited 
+to contain the table contents according to the rules described at the previous step.
 
 3. Chose a destination to save the resulting HTML file.
+
 
 ## Template HTML files
 
