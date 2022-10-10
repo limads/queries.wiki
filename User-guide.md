@@ -195,7 +195,7 @@ When you uninstall Queries, it is highly recommended to erase all
 user data as well, using:
 
 ```
-flatpak uninstall com.github.limads.Queries --delete-data
+flatpak uninstall io.github.limads.Queries --delete-data
 ```
 
 So that no authentication information is persisted to disk after
