@@ -61,7 +61,8 @@ SQL scripts are executed by pressing the execute button at the title bar (the on
 and arrow icon), or by pressing the F7 shortcut whenever a script is selected on the left sidebar list. 
 Query results are then presented in the queries workspace respecting the statement order in the script
 (although those statements might actually be executed asynchronously if Queries determines their 
-execution order cannot change the output).
+execution order cannot change the output). Queries asynchronous execution assumes your SELECT 
+statements do not contain functions that modify the database state in their implementation.
 
 By default, queries will reject any scripts containing potential destructive data modification 
 statements (UPDATE, DELETE) or data definition statements (DROP, TRUNCATE, ALTER). This
