@@ -6,7 +6,7 @@ are currently supported:
 
 - Local, non-encrypted.
 
-- Remote, encrypted via TLS or SSL.
+- Remote, encrypted via SSL/TLS.
 
 ## Local connections
 
@@ -16,7 +16,7 @@ as the username and also as the password.
 
 ## Remote connections
 
-Any remote connections (i.e. not to localhost) should use either SSL or TLS encryption. Queries does not currently support 
+Any remote connections (i.e. not to localhost) should use either SSL/TLS encryption. Queries does not currently support 
 connecting to LAN network databases or remote servers without encryption. That means you must point to
 a valid CA certificate path before attempting to connect. 
 
@@ -52,7 +52,7 @@ Queries executes only ANSI-SQL (2011) compliant SQL scripts. This means that
 Postgres-specific syntax extensions such as CREATE FUNCTION, CREATE TYPE, certain clauses
 for table creation (GENERATED AS, PARTITION BY, PARTITION OF), certain transaction commands
 (SAVEPOINT), on conflict clauses for INSERT statements, dollar-quoted strings, custom operator
-syntax (among others Postgres-specific features), are currently unsupported. That
+syntax, CALL for procedures (among others Postgres-specific features) are currently unsupported. That
 means Queries will refuse to execute some scripts that should be accepted by `psql`, for example.
 
 ## Script-based interaction
