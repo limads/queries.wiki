@@ -16,7 +16,7 @@ as the username and also as the password.
 
 ## Remote connections
 
-Any remote connections (i.e. not to localhost) should use either SSL/TLS encryption. Queries does not currently support 
+Any remote connections (i.e. not to localhost) should use SSL/TLS encryption. Queries does not currently support 
 connecting to LAN network databases or remote servers without encryption. That means you must point to
 a valid CA certificate path before attempting to connect. 
 
