@@ -1,12 +1,14 @@
 # Connecting to your database
 
 While Queries is being designed to be agnostic to database engine, the current implementation
-only supports connections to PostgreSQL database clusters. Two kinds of connections 
+only supports connections to PostgreSQL database clusters. Three kinds of connections 
 are currently supported:
 
-- Local, non-encrypted.
+- Local connections to Ipv4 127.0.0.1 or localhost domain (encrypted or non-encrypted).
 
-- Remote, encrypted via SSL/TLS.
+- Private network connections to Ipv4 matching 192.168.x.x (encrypted or non-encrypted).
+
+- Remote to any domain or IP address (encrypted via SSL/TLS only).
 
 ## Local connections
 
@@ -16,17 +18,15 @@ as the username and also as the password.
 
 ## Remote connections
 
-Any remote connections (i.e. not to localhost) should use SSL/TLS encryption. Queries does not currently support 
+Any remote connections (i.e. not to localhost or 192.168.x.x) should use SSL/TLS encryption. Queries does not currently support 
 connecting to LAN network databases or remote servers without encryption. That means you must point to
-a valid CA certificate path before attempting to connect. 
+a valid root certificate authority (CA) certificate path before attempting to connect. Queries will by default
+verify the authenticity of the host (but this can be disabled at the security settings). Queries does not
+currently support client certificate authentication.
 
-To add a certificate, go to the Security settings, click the Certificates
-option, inform the Host:Port field and a matching certificate path (this should be a local path to a certificate
-file, usually with the extension .crt or .pem), and click the "plus" button to the left to add the certificate.
-If you are using a cloud service, this file should have been sent by your provider. Make sure you do not inform 
-duplicate certificate paths to the same Host. 
-
-You can remove added certificates via the "minus" button that appears when you hover you cursor over added certificates.
+To add certificates, go to the Security settings and add a local path to a SSL certificate that should be
+associated with each host. The path should be a file with the `.crt` or `.pem` extension. If you are using a cloud service, 
+this file should have been sent by your provider.
 
 ## Troubleshooting
 
@@ -35,9 +35,9 @@ then the problem is likely with your connection. If you are using a cloud servic
 sure your IP is authorized to make connections to the database.
 
 2. If you can connect to your database via `psql`, verify if are using the authentication
-fields correctly. The first field must follow the format Host:Port, where host is the equivalent
-to the `-h` or `--host` parameter to psql, and Port is the equivalent to the `-p` or `--port` parameter
-to `psql`. User is the equivalent to the `-U` or `--username` to `psql`, and Password is the equivalent
+fields correctly. The first field is the equivalent to the `-h` or `--host` parameter to psql, 
+and the second field is the equivalent to the `-p` or `--port` parameter to `psql`. 
+User is the equivalent to the `-U` or `--username` to `psql`, and Password is the equivalent
 to what you inform on the password prompt or via the `PGPASSWORD` environment variable.
 
 3. Double check if the path to your certificate is valid (see the Remote Connections section above).
@@ -152,7 +152,6 @@ to contain the table contents according to the rules described at the previous s
 
 3. Chose a destination to save the resulting HTML file.
 
-
 ## Template HTML files
 
 Templates for dynamic report generation are HTML files with a `<body>` and a
@@ -188,7 +187,7 @@ and the table will have an empty header.
 Queries never saves database passwords to disk for security reasons. Other
 authentication information, however, such as the host, user and database
 name are persisted to disk at the default Flatpak user data directory. 
-More cautious users might wish to disable that at the security settings window, 
+More cautious users might wish to disable that at the connection settings window, 
 at the cost of having to re-type the connection information and setup any
 certificate paths for every session. 
 
