@@ -8,7 +8,7 @@ are currently supported:
 
 - Private network connections to Ipv4 matching 192.168.x.x (encrypted or non-encrypted).
 
-- Remote to any domain or IP address (encrypted via SSL/TLS only).
+- Remote connections to any domain or IP address (encrypted via SSL/TLS only).
 
 ## Local connections
 
