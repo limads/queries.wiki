@@ -18,11 +18,10 @@ as the username and also as the password.
 
 ## Remote connections
 
-Any remote connections (i.e. not to localhost or 192.168.x.x) should use SSL/TLS encryption. Queries does not currently support 
-connecting to LAN network databases or remote servers without encryption. That means you must point to
-a valid root certificate authority (CA) certificate path before attempting to connect. Queries will by default
-verify the authenticity of the host (but this can be disabled at the security settings). Queries does not
-currently support client certificate authentication.
+Any remote connections (i.e. not to localhost or 192.168.x.x) should use SSL/TLS encryption.
+That means you must point to a valid root certificate authority (CA) certificate path before attempting 
+to connect. Queries will by default verify the authenticity of the host (but this can be disabled at the security settings). 
+Queries does not currently support client certificate authentication.
 
 To add certificates, go to the Security settings and add a local path to a SSL certificate that should be
 associated with each host. The path should be a file with the `.crt` or `.pem` extension. If you are using a cloud service, 
